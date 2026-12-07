@@ -8,7 +8,7 @@ Due to a collision of IO pins the onboard PSRAM of the ESP32-S3 needs to be disa
 That's why I'm using _CircuitPython_ for the Espressif [ESP32SR-DevKit-C1-N16](https://circuitpython.org/board/espressif_esp32s3_devkitc_1_n16/) board instead.
 Version **V2.x** of the Seengreat matrix adapter is using different IO pins and should not have this problem.
 
-The main code of the Berlin-Uhr can be found in file berlin_hub75.py.
+The main code of the Berlin-Uhr can be found in file `berlin_hub75.py`.
 Adafruit's _DisplayIO_ module is used as graphics engine.
-The details are located in the included library berlin_display_32.py.
+The details are located in the included library `berlin_display_32.py`.
 
