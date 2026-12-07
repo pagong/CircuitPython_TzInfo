@@ -13,9 +13,6 @@ import socketpool
 import adafruit_ntp
 import adafruit_requests
 
-import displayio
-import terminalio
-from adafruit_display_text import label
 import tzinfo
 import gc
 
@@ -27,9 +24,8 @@ Scale = const(1)
 H = const(40)
 W = const(72)
 
+# blue LED on IO8
 LED_PIN = board.IO8
-display = board.DISPLAY
-
 LED = digitalio.DigitalInOut(LED_PIN)
 LED.switch_to_output(True)
 
@@ -69,17 +65,26 @@ rtc.RTC().datetime = dtm
 
 ###################
 
+import displayio
+import terminalio
+from adafruit_display_text import label
+
+# use builtin DISPLAY and module displayio
+# for drawing two lines of text to the OLED display
+display = board.DISPLAY
 grp = displayio.Group()
 display.root_group = grp
 
 # Add text labels
-time_label = label.Label(terminalio.FONT, text="Time", color=0xFFFFFF, x=8, y=12)
-date_label = label.Label(terminalio.FONT, text="Date", color=0xFFFFFF, x=8, y=26)
+time_label = label.Label(terminalio.FONT, text="Time", color=0xFFFFFF, x=4, y=12)
+date_label = label.Label(terminalio.FONT, text="Date", color=0xFFFFFF, x=10, y=26)
 
 grp.append(time_label)
 grp.append(date_label)
 
 ###################
+
+weekdays = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 
 last_min = -1
 last_sec = -1
@@ -100,14 +105,16 @@ while True:
         
         date_str = f"{lt.tm_year:4}-{lt.tm_mon:02}-{lt.tm_mday:02}"
         date_label.text = date_str
+        wday = weekdays[lt.tm_wday] + " "
         print(gc.mem_free())
 
     if last_sec != second:
         last_sec = second
+        # blink the blue LED with 2Hz
         LED.value = second & 1
 
-        time_str = f"  {hour:02}:{minute:02}:{second:02}"
-        time_label.text = time_str
+        time_str = f"{hour:2}:{minute:02}:{second:02}"
+        time_label.text = wday + time_str
         #print(time_str)
         #print(date_str)
         
