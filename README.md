@@ -28,5 +28,9 @@ minute = lt.tm_min
 second = lt.tm_sec
 ```
 
-See the "Berlin-Uhr" and "Word-Clock" directories in the examples directory for working code.
+See the "Berlin-Uhr", "Word-Clock" and "Digital-Clock" directories in the `examples` directory for working code.
+
+## Gallery
+![OLED clock](/media/Oled-Clock.jpg)
+
 
