@@ -31,6 +31,9 @@ second = lt.tm_sec
 See the "Berlin-Uhr", "Word-Clock" and "Digital-Clock" directories in the `examples` directory for working code.
 
 ## Gallery
+![Berlin Uhr](/media/uhr-25-berlin.jpg)
+![Wort Uhr](/media/uhr-25-word-de1.jpg)
+![Word clock](/media/uhr-25-word-en.jpg)
 ![OLED clock](/media/Oled-Clock.jpg)
 
 
