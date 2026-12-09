@@ -32,8 +32,8 @@ See the "Berlin-Uhr", "Word-Clock" and "Digital-Clock" directories in the `examp
 
 ## Gallery
 ![Berlin Uhr](/media/uhr-13-berlin.jpg)
-![Wort Uhr](/media/uhr-13-word-de1.jpg)
-![Word clock](/media/uhr-13-word-en.jpg)
 ![OLED clock](/media/Oled-Clock.jpg)
 
+![Word clock](/media/uhr-13-word-en.jpg)
+![Wort Uhr](/media/uhr-13-word-de2.jpg)
 
